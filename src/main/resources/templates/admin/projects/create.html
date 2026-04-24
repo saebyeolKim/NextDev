@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{admin/layout/admin-layout :: layout(~{::content}, 'Create Project', '새 프로젝트를 등록합니다.', 'projects')}">
+<body>
+<th:block th:fragment="content">
+    <div class="mb-6">
+        <a th:href="@{/admin/projects}" class="nd-btn-ghost mb-4">← Back to Projects</a>
+        <h2 class="text-2xl font-extrabold text-slate-950">Create Project</h2>
+        <p class="mt-1 text-sm text-slate-500">프로젝트 기본 정보와 소유자를 입력하세요.</p>
+    </div>
+
+    <form th:action="@{/admin/projects}" th:object="${projectForm}" method="post" class="nd-card max-w-3xl overflow-hidden">
+        <div class="p-6 lg:p-8 space-y-6">
+            <div>
+                <label for="name" class="nd-label">Project Name <span class="text-red-400">*</span></label>
+                <input id="name" type="text" th:field="*{name}" class="nd-field" placeholder="NextDev" required>
+                <p th:if="${#fields.hasErrors('name')}" th:errors="*{name}" class="nd-error">name error</p>
+            </div>
+
+            <div>
+                <label for="description" class="nd-label">Description</label>
+                <textarea id="description" th:field="*{description}" class="nd-textarea" placeholder="프로젝트 설명을 입력하세요."></textarea>
+                <p th:if="${#fields.hasErrors('description')}" th:errors="*{description}" class="nd-error">description error</p>
+            </div>
+
+            <div>
+                <label for="ownerId" class="nd-label">Owner <span class="text-red-400">*</span></label>
+                <select id="ownerId" th:field="*{ownerId}" class="nd-select" required>
+                    <option value="">Select owner</option>
+                    <option th:each="user : ${users}" th:value="${user.userId}" th:text="${user.name + ' · ' + user.email}">Owner</option>
+                </select>
+                <p th:if="${#fields.hasErrors('ownerId')}" th:errors="*{ownerId}" class="nd-error">owner error</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label for="startDate" class="nd-label">Start Date</label>
+                    <input id="startDate" type="date" th:field="*{startDate}" class="nd-field">
+                    <p th:if="${#fields.hasErrors('startDate')}" th:errors="*{startDate}" class="nd-error">start date error</p>
+                </div>
+                <div>
+                    <label for="endDate" class="nd-label">End Date</label>
+                    <input id="endDate" type="date" th:field="*{endDate}" class="nd-field">
+                    <p th:if="${#fields.hasErrors('endDate')}" th:errors="*{endDate}" class="nd-error">end date error</p>
+                </div>
+            </div>
+
+            <div>
+                <label for="visibility" class="nd-label">Visibility</label>
+                <select id="visibility" th:field="*{visibility}" class="nd-select">
+                    <option value="PRIVATE">PRIVATE</option>
+                    <option value="PUBLIC">PUBLIC</option>
+                </select>
+                <p class="mt-2 text-xs text-slate-500">기본값은 PRIVATE을 추천합니다.</p>
+            </div>
+        </div>
+
+        <div class="px-6 lg:px-8 py-5 border-t border-slate-200 flex items-center justify-end gap-3">
+            <a th:href="@{/admin/projects}" class="nd-btn-secondary">Cancel</a>
+            <button type="submit" class="nd-btn-primary">Save Project</button>
+        </div>
+    </form>
+</th:block>
+</body>
+</html>

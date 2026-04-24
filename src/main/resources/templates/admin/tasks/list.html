@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{admin/layout/admin-layout :: layout(~{::content}, 'Tasks', '칸반 Task를 조회하고 상태를 관리합니다.', 'tasks')}">
+<body>
+<th:block th:fragment="content">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+        <div>
+            <h2 class="text-2xl font-extrabold text-slate-950">Tasks</h2>
+            <p class="mt-1 text-sm text-slate-500">TODO / DOING / DONE 상태의 작업 카드</p>
+        </div>
+        <a th:href="@{/admin/tasks/create}" class="nd-btn-primary">New Task</a>
+    </div>
+
+    <form th:action="@{/admin/tasks}" method="get" class="nd-card p-4 mb-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-12 gap-3">
+            <div class="xl:col-span-4">
+                <input type="text" name="keyword" th:value="${keyword}" class="nd-field" placeholder="Search tasks...">
+            </div>
+            <div class="xl:col-span-2">
+                <select name="projectId" class="nd-select">
+                    <option value="">All Projects</option>
+                    <option th:each="project : ${projects}" th:value="${project.projectId}" th:text="${project.name}" th:selected="${project.projectId == projectId}">Project</option>
+                </select>
+            </div>
+            <div class="xl:col-span-2">
+                <select name="taskStatus" class="nd-select">
+                    <option value="">All Status</option>
+                    <option value="TODO" th:selected="${taskStatus == 'TODO'}">TODO</option>
+                    <option value="DOING" th:selected="${taskStatus == 'DOING'}">DOING</option>
+                    <option value="DONE" th:selected="${taskStatus == 'DONE'}">DONE</option>
+                </select>
+            </div>
+            <div class="xl:col-span-2">
+                <select name="priority" class="nd-select">
+                    <option value="">All Priority</option>
+                    <option value="LOW" th:selected="${priority == 'LOW'}">LOW</option>
+                    <option value="NORMAL" th:selected="${priority == 'NORMAL'}">NORMAL</option>
+                    <option value="HIGH" th:selected="${priority == 'HIGH'}">HIGH</option>
+                </select>
+            </div>
+            <div class="xl:col-span-2 flex gap-2">
+                <button type="submit" class="nd-btn-primary flex-1">Search</button>
+                <a th:href="@{/admin/tasks}" class="nd-btn-secondary">Reset</a>
+            </div>
+        </div>
+    </form>
+
+    <div th:if="${tasks == null || #lists.isEmpty(tasks)}"
+         th:replace="~{admin/fragments/components :: emptyState('No tasks found', '검색 조건에 맞는 Task가 없습니다.')}"></div>
+
+    <section th:unless="${tasks == null || #lists.isEmpty(tasks)}" class="nd-card overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="nd-table">
+                <thead>
+                <tr>
+                    <th>Task</th>
+                    <th>Project</th>
+                    <th>Assignee</th>
+                    <th>Status</th>
+                    <th>Priority</th>
+                    <th>Due</th>
+                    <th>Order</th>
+                    <th class="text-right">Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="task : ${tasks}">
+                    <td>
+                        <p class="font-extrabold text-slate-950" th:text="${task.title}">Task title</p>
+                        <p class="mt-1 text-xs text-slate-500 truncate max-w-md" th:text="${task.description ?: 'No description'}">description</p>
+                    </td>
+                    <td th:text="${task.project != null ? task.project.name : '-'}">Project</td>
+                    <td>
+                        <span th:if="${task.assignee != null}" th:text="${task.assignee.name}">Assignee</span>
+                        <span th:unless="${task.assignee != null}" class="text-slate-400">Unassigned</span>
+                    </td>
+                    <td><span th:replace="~{admin/fragments/components :: taskStatusBadge(${task.taskStatus})}">TODO</span></td>
+                    <td><span th:replace="~{admin/fragments/components :: priorityBadge(${task.priority})}">NORMAL</span></td>
+                    <td th:text="${task.dueDate != null ? #temporals.format(task.dueDate, 'yyyy-MM-dd') : '-'}">-</td>
+                    <td th:text="${task.displayOrder}">0</td>
+                    <td class="text-right">
+                        <a th:href="@{/admin/tasks/{id}(id=${task.taskId})}" class="nd-btn-ghost !py-2">Detail</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</th:block>
+</body>
+</html>

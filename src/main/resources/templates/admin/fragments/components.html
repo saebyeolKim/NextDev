@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+
+<th:block th:fragment="projectVisibilityBadge(visibility)" th:with="value=${visibility == null ? 'PRIVATE' : visibility.name()}">
+    <span th:if="${value == 'PUBLIC'}" class="nd-badge bg-green-50 text-green-700 border border-green-200">PUBLIC</span>
+    <span th:if="${value == 'PRIVATE'}" class="nd-badge bg-slate-100 text-slate-700 border border-slate-200">PRIVATE</span>
+</th:block>
+
+<th:block th:fragment="taskStatusBadge(status)" th:with="value=${status == null ? 'TODO' : status.name()}">
+    <span th:if="${value == 'TODO'}" class="nd-badge bg-slate-100 text-slate-700 border border-slate-200">TODO</span>
+    <span th:if="${value == 'DOING'}" class="nd-badge bg-blue-50 text-blue-700 border border-blue-200">DOING</span>
+    <span th:if="${value == 'DONE'}" class="nd-badge bg-green-50 text-green-700 border border-green-200">DONE</span>
+</th:block>
+
+<th:block th:fragment="priorityBadge(priority)" th:with="value=${priority == null ? 'NORMAL' : priority.name()}">
+    <span th:if="${value == 'LOW'}" class="nd-badge bg-slate-100 text-slate-700 border border-slate-200">LOW</span>
+    <span th:if="${value == 'NORMAL'}" class="nd-badge bg-violet-50 text-violet-700 border border-violet-200">NORMAL</span>
+    <span th:if="${value == 'HIGH'}" class="nd-badge bg-red-50 text-red-700 border border-red-200">HIGH</span>
+</th:block>
+
+<th:block th:fragment="entityStatusBadge(status)" th:with="value=${status == null ? 'ACTIVE' : status.name()}">
+    <span th:if="${value == 'ACTIVE'}" class="nd-badge bg-green-50 text-green-700 border border-green-200">ACTIVE</span>
+    <span th:if="${value == 'INACTIVE'}" class="nd-badge bg-amber-50 text-amber-700 border border-amber-200">INACTIVE</span>
+    <span th:if="${value == 'DELETED'}" class="nd-badge bg-red-50 text-red-700 border border-red-200">DELETED</span>
+</th:block>
+
+<div th:fragment="emptyState(title, message)" class="nd-card p-10 text-center">
+    <div class="mx-auto mb-4 w-12 h-12 rounded-2xl bg-electric-50 flex items-center justify-center border border-electric-100">
+        <svg class="w-6 h-6 text-electric-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20 13V7a2 2 0 00-2-2h-3.5L12 3 9.5 5H6a2 2 0 00-2 2v6m16 0v4a2 2 0 01-2 2H6a2 2 0 01-2-2v-4m16 0H4"/>
+        </svg>
+    </div>
+    <h3 class="text-lg font-extrabold text-slate-950" th:text="${title}">No data</h3>
+    <p class="mt-1 text-sm text-slate-500" th:text="${message}">Nothing to show yet.</p>
+</div>
+
+</html>

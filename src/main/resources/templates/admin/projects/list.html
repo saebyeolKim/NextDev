@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{admin/layout/admin-layout :: layout(~{::content}, 'Projects', '프로젝트를 조회하고 운영 상태를 관리합니다.', 'projects')}">
+<body>
+<th:block th:fragment="content">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+        <div>
+            <h2 class="text-2xl font-extrabold text-slate-950">Projects</h2>
+            <p class="mt-1 text-sm text-slate-500">NextDev에 등록된 프로젝트 목록</p>
+        </div>
+        <a th:href="@{/admin/projects/create}" class="nd-btn-primary">New Project</a>
+    </div>
+
+    <form th:action="@{/admin/projects}" method="get" class="nd-card p-4 mb-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+            <div class="lg:col-span-6">
+                <input class="nd-field" type="text" name="keyword" th:value="${keyword}" placeholder="Search by project name or owner">
+            </div>
+            <div class="lg:col-span-2">
+                <select class="nd-select" name="visibility">
+                    <option value="">All Visibility</option>
+                    <option value="PRIVATE" th:selected="${visibility == 'PRIVATE'}">PRIVATE</option>
+                    <option value="PUBLIC" th:selected="${visibility == 'PUBLIC'}">PUBLIC</option>
+                </select>
+            </div>
+            <div class="lg:col-span-2">
+                <select class="nd-select" name="status">
+                    <option value="">All Status</option>
+                    <option value="ACTIVE" th:selected="${status == 'ACTIVE'}">ACTIVE</option>
+                    <option value="INACTIVE" th:selected="${status == 'INACTIVE'}">INACTIVE</option>
+                    <option value="DELETED" th:selected="${status == 'DELETED'}">DELETED</option>
+                </select>
+            </div>
+            <div class="lg:col-span-2 flex gap-2">
+                <button type="submit" class="nd-btn-primary flex-1">Search</button>
+                <a th:href="@{/admin/projects}" class="nd-btn-secondary">Reset</a>
+            </div>
+        </div>
+    </form>
+
+    <div th:if="${projects == null || #lists.isEmpty(projects)}"
+         th:replace="~{admin/fragments/components :: emptyState('No projects found', '검색 조건에 맞는 프로젝트가 없습니다.')}"></div>
+
+    <section th:unless="${projects == null || #lists.isEmpty(projects)}" class="nd-card overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="nd-table">
+                <thead>
+                <tr>
+                    <th>Project</th>
+                    <th>Owner</th>
+                    <th>Visibility</th>
+                    <th>Period</th>
+                    <th>Status</th>
+                    <th>Created</th>
+                    <th class="text-right">Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="project : ${projects}">
+                    <td>
+                        <p class="font-extrabold text-slate-950" th:text="${project.name}">Project name</p>
+                        <p class="mt-1 text-xs text-slate-500 truncate max-w-md" th:text="${project.description ?: 'No description'}">description</p>
+                    </td>
+                    <td>
+                        <p class="font-semibold text-slate-900" th:text="${project.owner != null ? project.owner.name : '-'}">Owner</p>
+                        <p class="text-xs text-slate-500" th:text="${project.owner != null ? project.owner.email : ''}">owner@email.com</p>
+                    </td>
+                    <td><span th:replace="~{admin/fragments/components :: projectVisibilityBadge(${project.visibility})}">PRIVATE</span></td>
+                    <td>
+                        <span th:text="${project.startDate != null ? #temporals.format(project.startDate, 'yyyy-MM-dd') : '-'}">-</span>
+                        <span class="text-slate-400">~</span>
+                        <span th:text="${project.endDate != null ? #temporals.format(project.endDate, 'yyyy-MM-dd') : '-'}">-</span>
+                    </td>
+                    <td><span th:replace="~{admin/fragments/components :: entityStatusBadge(${project.status})}">ACTIVE</span></td>
+                    <td th:text="${project.createdAt != null ? #temporals.format(project.createdAt, 'yyyy-MM-dd') : '-'}">-</td>
+                    <td class="text-right">
+                        <a th:href="@{/admin/projects/{id}(id=${project.projectId})}" class="nd-btn-ghost !py-2">Detail</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</th:block>
+</body>
+</html>

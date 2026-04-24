@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(pageTitle)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${pageTitle} + ' | NextDev Admin'">NextDev Admin</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        electric: {
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8'
+                        },
+                        paper: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            200: '#e2e8f0'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+        * {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            color: #0f172a;
+            background:
+                radial-gradient(circle at top left, rgba(59, 130, 246, 0.13), transparent 30rem),
+                radial-gradient(circle at top right, rgba(139, 92, 246, 0.11), transparent 28rem),
+                linear-gradient(180deg, #ffffff 0%, #f8fafc 44%, #eef2ff 100%);
+        }
+
+        .nd-glass {
+            background: rgba(255, 255, 255, 0.78);
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            box-shadow: 0 18px 60px rgba(15, 23, 42, 0.08);
+            backdrop-filter: blur(18px);
+        }
+
+        .nd-sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            border-radius: 0.875rem;
+            padding: 0.625rem 0.75rem;
+            color: #475569;
+            transition: all 0.18s ease;
+        }
+
+        .nd-sidebar-link:hover,
+        .nd-sidebar-link.active {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.10), rgba(139, 92, 246, 0.08));
+            color: #0f172a;
+        }
+
+        .nd-sidebar-link.active {
+            box-shadow: inset 3px 0 0 #3b82f6;
+        }
+
+        .nd-card {
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid rgba(226, 232, 240, 0.95);
+            border-radius: 1.25rem;
+            box-shadow: 0 20px 60px rgba(15, 23, 42, 0.08);
+            backdrop-filter: blur(14px);
+        }
+
+        .nd-card-soft {
+            background: rgba(248, 250, 252, 0.9);
+            border: 1px solid #e2e8f0;
+            border-radius: 1rem;
+        }
+
+        .nd-field,
+        .nd-select,
+        .nd-textarea {
+            width: 100%;
+            border-radius: 0.875rem;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: #0f172a;
+            outline: none;
+            transition: all 0.18s ease;
+        }
+
+        .nd-field,
+        .nd-select {
+            height: 2.75rem;
+            padding: 0 0.875rem;
+        }
+
+        .nd-textarea {
+            min-height: 8rem;
+            padding: 0.875rem;
+            resize: vertical;
+        }
+
+        .nd-field::placeholder,
+        .nd-textarea::placeholder {
+            color: #94a3b8;
+        }
+
+        .nd-field:focus,
+        .nd-select:focus,
+        .nd-textarea:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.16);
+        }
+
+        .nd-label {
+            display: inline-block;
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: #334155;
+        }
+
+        .nd-error {
+            margin-top: 0.5rem;
+            font-size: 0.8125rem;
+            color: #dc2626;
+        }
+
+        .nd-btn-primary,
+        .nd-btn-secondary,
+        .nd-btn-ghost {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            border-radius: 0.875rem;
+            padding: 0.625rem 1rem;
+            font-size: 0.875rem;
+            font-weight: 800;
+            transition: all 0.18s ease;
+        }
+
+        .nd-btn-primary {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: #ffffff;
+            box-shadow: 0 12px 28px rgba(37, 99, 235, 0.22);
+        }
+
+        .nd-btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 16px 34px rgba(37, 99, 235, 0.28);
+        }
+
+        .nd-btn-secondary {
+            background: #ffffff;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+        }
+
+        .nd-btn-secondary:hover {
+            background: #f8fafc;
+            color: #0f172a;
+        }
+
+        .nd-btn-ghost {
+            color: #475569;
+        }
+
+        .nd-btn-ghost:hover {
+            color: #0f172a;
+            background: #f1f5f9;
+        }
+
+        .nd-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 999px;
+            padding: 0.25rem 0.625rem;
+            font-size: 0.75rem;
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: 0.02em;
+            white-space: nowrap;
+        }
+
+        .nd-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .nd-table th {
+            padding: 0.875rem 1rem;
+            text-align: left;
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            border-bottom: 1px solid #e2e8f0;
+            background: #f8fafc;
+        }
+
+        .nd-table td {
+            padding: 1rem;
+            color: #334155;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: middle;
+        }
+
+        .nd-table tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 999px;
+        }
+    </style>
+</head>
+</html>

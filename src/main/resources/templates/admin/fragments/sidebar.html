@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<aside th:fragment="sidebar(currentPage)" id="sidebar" class="fixed lg:static inset-y-0 left-0 z-50 w-72 bg-white/92 backdrop-blur-xl border-r border-slate-200 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out shadow-xl shadow-slate-200/50 lg:shadow-none">
+    <div class="h-16 flex items-center px-6 border-b border-slate-200">
+        <a th:href="@{/admin/dashboard}" class="flex items-center gap-3">
+            <span class="w-9 h-9 bg-gradient-to-br from-electric-500 to-violet-600 rounded-xl flex items-center justify-center shadow-lg shadow-electric-500/20">
+                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                </svg>
+            </span>
+            <span class="text-lg font-extrabold tracking-tight text-slate-950">NextDev</span>
+            <span class="text-xs px-2 py-1 bg-electric-50 text-electric-700 rounded-full font-bold border border-electric-100">Admin</span>
+        </a>
+    </div>
+
+    <nav class="p-4 space-y-6">
+        <div>
+            <p class="px-3 mb-2 text-xs font-extrabold text-slate-400 uppercase tracking-wider">Main</p>
+            <a th:href="@{/admin/dashboard}"
+               th:classappend="${currentPage == 'dashboard'} ? ' active' : ''"
+               class="nd-sidebar-link">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"/>
+                </svg>
+                <span class="font-semibold">Dashboard</span>
+            </a>
+        </div>
+
+        <div>
+            <p class="px-3 mb-2 text-xs font-extrabold text-slate-400 uppercase tracking-wider">Management</p>
+            <a th:href="@{/admin/projects}"
+               th:classappend="${currentPage == 'projects'} ? ' active' : ''"
+               class="nd-sidebar-link">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/>
+                </svg>
+                <span class="font-semibold">Projects</span>
+            </a>
+            <a th:href="@{/admin/tasks}"
+               th:classappend="${currentPage == 'tasks'} ? ' active' : ''"
+               class="nd-sidebar-link">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+                </svg>
+                <span class="font-semibold">Tasks</span>
+            </a>
+            <a th:href="@{/admin/users}"
+               th:classappend="${currentPage == 'users'} ? ' active' : ''"
+               class="nd-sidebar-link">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197"/>
+                </svg>
+                <span class="font-semibold">Users</span>
+            </a>
+        </div>
+
+        <div>
+            <p class="px-3 mb-2 text-xs font-extrabold text-slate-400 uppercase tracking-wider">AI</p>
+            <a th:href="@{/admin/ai-recommendations}"
+               th:classappend="${currentPage == 'ai'} ? ' active' : ''"
+               class="nd-sidebar-link">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                </svg>
+                <span class="font-semibold">Recommendations</span>
+            </a>
+        </div>
+    </nav>
+
+    <div class="absolute bottom-0 left-0 right-0 p-4 border-t border-slate-200">
+        <div class="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-electric-500 to-violet-600 flex items-center justify-center text-white font-extrabold">
+                <span th:text="${adminUser != null ? #strings.substring(adminUser.name, 0, 1) : 'A'}">A</span>
+            </div>
+            <div class="min-w-0 flex-1">
+                <p class="text-sm font-bold text-slate-950 truncate" th:text="${adminUser != null ? adminUser.name : 'Admin User'}">Admin User</p>
+                <p class="text-xs text-slate-500 truncate" th:text="${adminUser != null ? adminUser.email : 'admin@nextdev.io'}">admin@nextdev.io</p>
+                <form th:action="@{/admin/logout}" method="post" class="w-full">
+                    <p>
+                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                        <button
+                                type="submit"
+                                class="group inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-600 shadow-sm transition hover:border-red-200 hover:bg-red-50 hover:text-red-600">
+
+                            <svg class="h-4 w-4 text-slate-400 transition group-hover:text-red-500"
+                                 xmlns="http://www.w3.org/2000/svg"
+                                 fill="none"
+                                 viewBox="0 0 24 24"
+                                 stroke-width="2"
+                                 stroke="currentColor">
+                                <path stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6A2.25 2.25 0 005.25 5.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M18 12H9.75m0 0l3-3m-3 3l3 3" />
+                            </svg>
+
+                            <span>로그아웃</span>
+                        </button>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+</aside>
+</html>
