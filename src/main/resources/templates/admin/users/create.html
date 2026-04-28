@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{admin/layout/admin-layout :: layout(~{::content}, 'Create User', '새로운 사용자를 등록합니다.', 'users')}">
+<body>
+<th:block th:fragment="content">
+
+    <div class="mb-6">
+        <a th:href="@{/admin/users}" class="nd-btn-ghost mb-4">
+            ← Back to Users
+        </a>
+
+        <h2 class="text-2xl font-extrabold text-slate-950">
+            Create User
+        </h2>
+
+        <p class="mt-1 text-sm text-slate-500">
+            NextDev 관리자 페이지에서 사용할 사용자를 등록합니다.
+        </p>
+    </div>
+
+    <form th:action="@{/admin/users}"
+          th:object="${createUserRequest}"
+          method="post"
+          class="nd-card max-w-3xl overflow-hidden">
+
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+
+        <div class="p-6 lg:p-8 space-y-7">
+
+            <!-- Email -->
+            <div>
+                <label for="email" class="nd-label">
+                    Email <span class="text-red-400">*</span>
+                </label>
+
+                <input id="email"
+                       type="email"
+                       th:field="*{email}"
+                       class="nd-field"
+                       placeholder="admin@nextdev.com"
+                       autocomplete="email"
+                       required>
+
+                <p class="mt-2 text-xs text-slate-400">
+                    로그인 ID로 사용됩니다. 중복되지 않는 이메일을 입력하세요.
+                </p>
+
+                <p th:if="${#fields.hasErrors('email')}"
+                   th:errors="*{email}"
+                   class="nd-error">
+                    email error
+                </p>
+            </div>
+
+            <!-- Name -->
+            <div>
+                <label for="name" class="nd-label">
+                    User Name <span class="text-red-400">*</span>
+                </label>
+
+                <input id="name"
+                       type="text"
+                       th:field="*{name}"
+                       class="nd-field"
+                       placeholder="홍길동"
+                       autocomplete="name"
+                       required>
+
+                <p th:if="${#fields.hasErrors('name')}"
+                   th:errors="*{name}"
+                   class="nd-error">
+                    name error
+                </p>
+            </div>
+
+            <!-- Password -->
+            <div>
+                <label for="password" class="nd-label">
+                    Password <span class="text-red-400">*</span>
+                </label>
+
+                <input id="password"
+                       type="password"
+                       th:field="*{password}"
+                       class="nd-field"
+                       placeholder="영문, 숫자, 특수문자를 포함한 12자리 이상"
+                       autocomplete="new-password"
+                       required>
+
+                <p class="mt-2 text-xs text-slate-400">
+                    저장 시 BCrypt로 암호화되어 저장됩니다.
+                </p>
+
+                <p th:if="${#fields.hasErrors('password')}"
+                   th:errors="*{password}"
+                   class="nd-error">
+                    password error
+                </p>
+            </div>
+
+        </div>
+
+        <div class="border-t border-slate-200 bg-slate-50/70 px-6 py-5 lg:px-8">
+            <div class="flex items-center justify-end gap-3">
+                <a th:href="@{/admin/users}" class="nd-btn-ghost">
+                    Cancel
+                </a>
+
+                <button type="submit" class="nd-btn-primary">
+                    Create User
+                </button>
+            </div>
+        </div>
+    </form>
+
+</th:block>
+</body>
+</html>

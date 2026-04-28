@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{admin/layout/admin-layout :: layout(~{::content}, 'Users', 'NextDev 사용자를 조회하고 관리합니다.', 'users')}">
+<body>
+<th:block th:fragment="content">
+
+    <div class="mb-6">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+                <h2 class="text-2xl font-extrabold text-slate-950">
+                    Users
+                </h2>
+                <p class="mt-1 text-sm text-slate-500">
+                    등록된 사용자와 관리자 계정을 확인합니다.
+                </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm">
+                <p class="text-xs font-bold uppercase tracking-wide text-slate-400">
+                    Total Users
+                </p>
+                <p class="mt-1 text-2xl font-black text-slate-950"
+                   th:text="${users != null ? users.size() : 0}">
+                    0
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <section class="nd-card overflow-hidden">
+
+        <!-- Search / Filter Area -->
+        <div class="border-b border-slate-200 bg-slate-50/70 px-6 py-5 lg:px-8">
+            <form th:action="@{/admin/users}" method="get" class="grid gap-3 lg:grid-cols-[1fr_180px_120px]">
+                <input
+                        type="text"
+                        name="keyword"
+                        th:value="${keyword}"
+                        class="nd-field"
+                        placeholder="이메일 또는 이름으로 검색">
+
+                <select name="role" class="nd-select">
+                    <option value="">전체 권한</option>
+                    <option value="USER" th:selected="${role == 'USER'}">USER</option>
+                    <option value="ADMIN" th:selected="${role == 'ADMIN'}">ADMIN</option>
+                </select>
+
+                <button type="submit" class="nd-btn-primary">
+                    Search
+                </button>
+            </form>
+        </div>
+
+        <!-- Table -->
+        <div class="overflow-x-auto">
+            <table class="nd-table w-full">
+                <thead>
+                <tr>
+                    <th>User</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Created At</th>
+                    <th class="text-right">Action</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:if="${users == null or users.isEmpty()}">
+                    <td colspan="6" class="px-6 py-16 text-center">
+                        <div class="mx-auto flex max-w-sm flex-col items-center">
+                            <div class="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-100 text-slate-400">
+                                <svg class="h-7 w-7" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                     viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                          d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.5 20.25a8.25 8.25 0 1115 0" />
+                                </svg>
+                            </div>
+
+                            <h3 class="text-base font-extrabold text-slate-900">
+                                아직 등록된 사용자가 없습니다.
+                            </h3>
+                            <p class="mt-1 text-sm text-slate-500">
+                                하단의 Create User 버튼을 눌러 첫 사용자를 등록해보세요.
+                            </p>
+                        </div>
+                    </td>
+                </tr>
+
+                <tr th:each="user : ${users}">
+                    <td>
+                        <div class="flex items-center gap-3">
+                            <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-500 to-violet-500 text-sm font-black text-white shadow-sm">
+                                <span th:text="${#strings.substring(user.name, 0, 1)}">U</span>
+                            </div>
+
+                            <div>
+                                <p class="font-extrabold text-slate-900" th:text="${user.name}">
+                                    홍길동
+                                </p>
+                                <p class="mt-0.5 text-xs font-medium text-slate-400"
+                                   th:text="${user.userUuid}">
+                                    uuid
+                                </p>
+                            </div>
+                        </div>
+                    </td>
+
+                    <td>
+                        <span class="font-semibold text-slate-700" th:text="${user.email}">
+                            admin@nextdev.com
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="inline-flex items-center rounded-full border px-2.5 py-1 text-xs font-extrabold"
+                              th:classappend="${user.role != null and user.role.name() == 'ADMIN'}
+                                  ? ' border-violet-200 bg-violet-50 text-violet-700'
+                                  : ' border-blue-200 bg-blue-50 text-blue-700'"
+                              th:text="${user.role}">
+                            ADMIN
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="inline-flex items-center rounded-full border px-2.5 py-1 text-xs font-extrabold"
+                              th:classappend="${user.status != null and user.status.name() == 'ACTIVE'}
+                                  ? ' border-emerald-200 bg-emerald-50 text-emerald-700'
+                                  : ' border-slate-200 bg-slate-50 text-slate-500'"
+                              th:text="${user.status}">
+                            ACTIVE
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="text-sm font-medium text-slate-500"
+                              th:text="${user.createdAt != null ? #temporals.format(user.createdAt, 'yyyy-MM-dd HH:mm') : '-'}">
+                            2026-04-28 10:00
+                        </span>
+                    </td>
+
+                    <td class="text-right">
+                        <a th:href="@{/admin/users/{userId}(userId=${user.userId})}"
+                           class="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-600 shadow-sm transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700">
+                            Detail
+                        </a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Bottom Action -->
+        <div class="border-t border-slate-200 bg-slate-50/70 px-6 py-5 lg:px-8">
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <p class="text-sm font-medium text-slate-500">
+                    새 사용자 또는 관리자 계정을 등록할 수 있습니다.
+                </p>
+
+                <a th:href="@{/admin/users/new}" class="nd-btn-primary inline-flex items-center justify-center">
+                    + Create User
+                </a>
+            </div>
+        </div>
+
+    </section>
+
+</th:block>
+</body>
+</html>
